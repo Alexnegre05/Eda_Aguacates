@@ -258,25 +258,25 @@ def generar_dataframe():
     print(df.head())
 
 
-    # conteo_tipos = {}
-    # regiones_por_tipo = {}
+    conteo_tipos = {}
+    regiones_por_tipo = {}
 
-    # for i in range(len(df)):
-    #     tipo = df["type"].iloc[i]
-    #     region = df["region"].iloc[i]
+    for i in range(len(df)):
+        tipo = df["type"].iloc[i]
+        region = df["region"].iloc[i]
         
-    #     # 1. Contar cuántas filas hay de cada tipo
-    #     if tipo not in conteo_tipos:
-    #         conteo_tipos[tipo] = 0
-    #         regiones_por_tipo[tipo] = set() # Usamos un set para guardar regiones sin repetir
+        # 1. Contar cuántas filas hay de cada tipo
+        if tipo not in conteo_tipos:
+            conteo_tipos[tipo] = 0
+            regiones_por_tipo[tipo] = set() # Usamos un set para guardar regiones sin repetir
             
-    #     conteo_tipos[tipo] += 1
-    #     regiones_por_tipo[tipo].add(region)
+        conteo_tipos[tipo] += 1
+        regiones_por_tipo[tipo].add(region)
 
-    # # Mostrar resultados
-    # print("Tipos encontrados y número de filas:")
-    # for tipo, cantidad in conteo_tipos.items():
-    #     print(f"- {tipo}: {cantidad} filas")
+    # Mostrar resultados
+    print("Tipos encontrados y número de filas:")
+    for tipo, cantidad in conteo_tipos.items():
+        print(f"- {tipo}: {cantidad} filas")
 
     # print("\nCantidad de regiones por cada tipo:")
     # for tipo, lista_regiones in regiones_por_tipo.items():

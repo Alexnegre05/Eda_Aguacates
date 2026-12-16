@@ -100,7 +100,7 @@ def _dibujar_distribucion(
     ax.set_ylabel("Frecuencia absoluta")
 
   ax.set_title(titulo, fontsize=13, pad=12)
-  ax.set_xlabel(f"{columna} (Unidades vendidas)" if pd.api.types.is_numeric_dtype(serie) and columna != "AveragePrice" else columna)
+  ax.set_xlabel(f"{columna}" if pd.api.types.is_numeric_dtype(serie) and columna != "AveragePrice" else columna)
   ax.grid(axis="y", alpha=0.3)
   plt.tight_layout()
   plt.show()
@@ -186,5 +186,5 @@ def graficar_histograma_por_año(
 # --- EJEMPLOS DE USO ---
 # 1. Para volúmenes (usa escala_log=True y separar_tipo=True para ver la distribución real):
 graficar_histograma_general(
-    df, "AveragePrice", bins=30, escala_log=True, separar_tipo=True
+    df, "pequeño", bins=30, escala_log=True, separar_tipo=True
 )
