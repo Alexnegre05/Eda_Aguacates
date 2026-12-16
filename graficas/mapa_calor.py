@@ -4,6 +4,12 @@ import pandas as pd
 import seaborn as sns
 from dataframe import generar_dataframe
 
+import os
+import sys
+
+# Añade la carpeta raíz (EDA_AGUACATES) a la ruta de búsqueda de Python
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+
 df = generar_dataframe()
 
 MACRO_Y_TOTAL = [

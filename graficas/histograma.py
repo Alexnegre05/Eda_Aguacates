@@ -4,6 +4,12 @@ import matplotlib.ticker as ticker
 import pandas as pd
 import seaborn as sns
 
+import os
+import sys
+
+# Añade la carpeta raíz (EDA_AGUACATES) a la ruta de búsqueda de Python
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+
 df = generar_dataframe()
 
 # Aseguramos formato fecha desde el principio
@@ -183,8 +189,8 @@ def graficar_histograma_por_año(
   )
 
 
-# --- EJEMPLOS DE USO ---
-# 1. Para volúmenes (usa escala_log=True y separar_tipo=True para ver la distribución real):
-graficar_histograma_general(
-    df, "pequeño", bins=30, escala_log=True, separar_tipo=True
-)
+# # --- EJEMPLOS DE USO ---
+# # 1. Para volúmenes (usa escala_log=True y separar_tipo=True para ver la distribución real):
+# graficar_histograma_general(
+#     df, "pequeño", bins=30, escala_log=True, separar_tipo=True
+# )
