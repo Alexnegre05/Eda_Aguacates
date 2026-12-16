@@ -91,10 +91,10 @@ def graficar_mapa_calor(
   plt.show()
 
 
-# --- EJEMPLOS DE USO ---
-# 1. Mapa de calor general (todas las variables numéricas, solo 45 ciudades)
-graficar_mapa_calor(df)
 
-# 2. Opcional: Separado por tipo (muy revelador para ver cómo cambia la relación con el precio)
-# graficar_mapa_calor(df, tipo="conventional")
-# graficar_mapa_calor(df, tipo="organic")
+
+
+
+graficar_mapa_calor(df, tipo="conventional")
+
+graficar_mapa_calor(df, tipo="organic")
