@@ -73,7 +73,10 @@ def _dibujar_distribucion(
     ax.set_ylabel("Frecuencia (Conteo)")
 
     # Formato de números legible sin notación científica (1e6)
-    ax.xaxis.set_major_formatter(ticker.StrMethodFormatter("{x:,.0f}"))
+    if columna == "AveragePrice":
+      ax.xaxis.set_major_formatter(ticker.StrMethodFormatter("{x:,.2f}"))
+    else:
+      ax.xaxis.set_major_formatter(ticker.StrMethodFormatter("{x:,.0f}"))
 
   elif pd.api.types.is_datetime64_any_dtype(serie):
     sns.histplot(

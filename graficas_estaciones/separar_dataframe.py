@@ -9,13 +9,8 @@ import sys
 # Añade la carpeta raíz (EDA_AGUACATES) a la ruta de búsqueda de Python
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
-from graficas.histograma import graficar_histograma_general, graficar_histograma_por_año
 
-import os
-import sys
-
-# Añade la carpeta raíz (EDA_AGUACATES) a la ruta de búsqueda de Python
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+from graficas_estaciones.histograma import histograma_estaciones
 
 from dataframe import generar_dataframe
 
@@ -63,38 +58,23 @@ def separar_dataframe(numero, dataframe):
 
 
 dataframe = generar_dataframe()
-dataframe_primavera = separar_dataframe(2, dataframe)
-
-df_copy = dataframe_primavera.copy()
 
 
-def generar_histograma_prueba(df):
-    
-    figure = plt.figure()  # esto es el recuadro 
+dataframe["Total aguacates"] = (
+    dataframe["pequeño"] + dataframe["grande"] + dataframe["extragrande"]
+)
 
-    ax = figure.add_subplot(1,1,1) # esto es divie en una fila, 1 columan y pon el eje en el tercer elemento, si pones 1 te pone todo el eje si pones
-    # si pones 2 te recorta en la mitad el tamaño de el eje x,y que hayas puesto, de esta manera puedes poner mas de un grafico en la misma pantalla
-    # no acepta decimales, el tercer valor permite indicar en que cuadrante va la grafica ejemplo (2,2,3) no modificar mas alla de m*n con m*n los dos primeros valores
+dataframe_primavera = separar_dataframe(1, dataframe)
 
-    plt.show()  # esto lo muestra
+dataframe_verano = separar_dataframe(2, dataframe)
 
-    # poner nombre a los ejes
-    plt.xlabel("Texto eje X")
-    plt.ylabel("Texto eje Y")
+dataframe_otoño = separar_dataframe(3, dataframe)
 
-    plt.xlim(0, 10) # para que el eje vaya de min a max
-    plt.xlim(-3, 10)
-
-    plt.grid(True) # esto añade una cuadricula si quieres
-
-
-graficar_histograma_general(dataframe_primavera, "AveragePrice", bins=30, escala_log=True, separar_tipo=True)
-
-generar_histograma_prueba(dataframe_primavera)
+dataframe_invierno = separar_dataframe(4, dataframe)
 
 
 
-
+histograma_estaciones(dataframe_primavera, dataframe_verano, dataframe_otoño, dataframe_invierno, "Total aguacates", True)
 
 
 
