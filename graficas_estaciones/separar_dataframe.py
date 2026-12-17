@@ -11,6 +11,8 @@ sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 
 from graficas_estaciones.histograma import histograma_estaciones
+from graficas_estaciones.boxplot import boxplot_estaciones
+
 
 from dataframe import generar_dataframe
 
@@ -60,9 +62,6 @@ def separar_dataframe(numero, dataframe):
 dataframe = generar_dataframe()
 
 
-dataframe["Total aguacates"] = (
-    dataframe["pequeño"] + dataframe["grande"] + dataframe["extragrande"]
-)
 
 dataframe_primavera = separar_dataframe(1, dataframe)
 
@@ -74,7 +73,7 @@ dataframe_invierno = separar_dataframe(4, dataframe)
 
 
 
-histograma_estaciones(dataframe_primavera, dataframe_verano, dataframe_otoño, dataframe_invierno, "Total aguacates", True)
+boxplot_estaciones(dataframe_primavera, dataframe_verano, dataframe_otoño, dataframe_invierno, "AveragePrice", False)
 
 
 
